@@ -50,6 +50,18 @@ interfaz.
 5. Si cualquier paso falla, el archivo pasa a estado «Error» con el motivo, y ni el original ni un posible
    destino previo se ven afectados.
 
+## Idioma de la interfaz
+
+La interfaz está en español y en inglés con `gettext`: el español es el idioma fuente y el inglés se lee del
+catálogo `po/en.po` (compilado a `.mo` al construir el paquete y en el CI, no se versiona). El idioma se elige en
+**Preferencias** (Sistema, Español o English); con «Sistema» se toma el del escritorio o la variable `$LANGUAGE`,
+y cualquier otro idioma cae en español. La elección se guarda en `~/.config/cbr-rar5-converter/settings.json` y
+se aplica reiniciando la aplicación.
+
+Los estados y formatos de `models.py` (`Preparado`, `Omitido`, `RAR4`…) son claves estables que usa el código;
+lo que ve el usuario es su propiedad `.label`, que sí se traduce. No se traducen las rutas, los nombres de
+archivo ni la salida del programa `rar`.
+
 ## Formato de archivo
 
 Solo se procesan archivos con extensión `.cbr` (comic book RAR, sin distinguir mayúsculas/minúsculas). No se

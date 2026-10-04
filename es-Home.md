@@ -1,6 +1,6 @@
 # CBR RAR5 Converter
 
-Aplicación de escritorio (GTK 4 + PyGObject, interfaz en español) que convierte de forma segura archivos `.cbr`
+Aplicación de escritorio (GTK 4 + PyGObject, interfaz en español e inglés) que convierte de forma segura archivos `.cbr`
 en formato RAR4 al formato RAR5, sin modificar los originales.
 
 ---
@@ -57,7 +57,7 @@ El proyecto es personal, pero el código es público. Los informes de fallos y l
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la GNU General Public License, versión 3 (`LICENSE` en el repositorio).
+Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`LICENSE` en el repositorio).
 
 ---
 

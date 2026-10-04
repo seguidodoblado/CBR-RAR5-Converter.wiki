@@ -9,6 +9,9 @@ Download the `.deb` from the
 sudo apt install ./cbr-rar5-converter_<version>_all.deb
 ```
 
+The package installs the application in `/usr/share/cbr-rar5-converter` (up to 0.1.4, in `/opt`), with its
+`copyright`, the `changelog` and manual pages in English and Spanish (`man cbr-rar5-converter`).
+
 `apt` automatically installs `python3-gi` and `gir1.2-gtk-4.0` (GTK 4/PyGObject) and recommends `rar`. `rar` is
 proprietary software from RARLAB, so APT installs it if it's available in your repositories, but the package
 install doesn't fail if it's missing; without it, items fail with "No se encontró el comando 'rar'" (command not
@@ -16,17 +19,21 @@ found).
 
 ## Development environment
 
-The package has no runtime dependencies of its own: no virtual environment or `pip install` needed, just the
-system's Python and libraries.
+The package has no runtime dependencies of its own: just the system's Python and libraries. For the development
+tools (`pytest` and `ruff`) a virtual environment that inherits the system packages is used, because PyGObject
+doesn't install well with `pip`:
 
 ```bash
-sudo apt install python3-gi gir1.2-gtk-4.0 python3-pytest
+sudo apt install python3-gi gir1.2-gtk-4.0 gettext
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
 Run the app from the repository:
 
 ```bash
-python3 -m cbr_rar5_converter
+PYTHONPATH=src python3 -m cbr_rar5_converter
 ```
 
 ## Building the DEB package from source
@@ -40,9 +47,15 @@ sudo apt install ../cbr-rar5-converter_<version>_all.deb
 ## Checks (for contributing)
 
 ```bash
-python3 -m pytest
+sh i18n-compile.sh   # compiles the translations (the language tests need them)
+pytest
+ruff check .
+./build-deb.sh && lintian --fail-on error ../cbr-rar5-converter_<version>_all.deb
 ```
 
-`ruff` isn't packaged for Ubuntu/Mint, so linting isn't part of this project's standard workflow.
+GitHub CI runs those same checks and builds the `.deb`. When a `vX.Y.Z` tag is pushed, the CD workflow runs CI on
+that commit and, only if it passes, checks that the tag matches `debian/changelog` and leaves the release as a
+draft with that same `.deb` (it doesn't build it again), the notes and its SHA-256, for you to review and publish
+from GitHub. If anything fails, no draft is created.
 
 See also: [Usage Guide](en-01-5-usage-guide), [File Structure](en-01-6-file-structure).

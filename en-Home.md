@@ -1,6 +1,6 @@
 # CBR RAR5 Converter
 
-Desktop application (GTK 4 + PyGObject, Spanish-language interface) that safely converts `.cbr` files in RAR4
+Desktop application (GTK 4 + PyGObject, interface in Spanish and English) that safely converts `.cbr` files in RAR4
 format to RAR5, without modifying the originals.
 
 ---
@@ -58,7 +58,7 @@ This is a personal project, but the code is public. Bug reports and proposals ca
 
 ## 📄 License
 
-This project is distributed under the GNU General Public License, version 3 (`LICENSE` in the repository).
+This project is distributed under the GNU General Public License, version 3 or later (`LICENSE` in the repository).
 
 ---
 

@@ -4,25 +4,36 @@
 
 A single window (1100×600 by default, resizable) with:
 
-- **Añadir archivos** ("Add files"): opens a picker to choose one or more loose `.cbr` files.
-- **Añadir carpeta** ("Add folder"): opens a picker to choose a whole folder.
-- **Buscar subcarpetas** ("Search subfolders", checkbox): when checked, searching a folder also recurses into
+- **Add files** (*Añadir archivos* with the interface in Spanish): opens a picker to choose one or more loose `.cbr` files.
+- **Add folder** (*Añadir carpeta*): opens a picker to choose a whole folder.
+- **Search subfolders** (*Buscar subcarpetas*, checkbox): when checked, searching a folder also recurses into
   its subfolders; otherwise only the top level is scanned.
-- **Preparar / iniciar** ("Prepare / start"): starts converting every item in the list that is in "Preparado"
-  (Ready) state.
+- **Prepare / start** (*Preparar / iniciar*): starts converting every item in the list that is in "Ready"
+  state.
 - An info line summarizing the list (total, ready, skipped, failed).
-- Two progress bars: **Archivo actual** ("Current file", the percentage `rar` reports while extracting/repacking
-  that file) and **Progreso del lote** ("Batch progress", position within the set being converted).
-- A list with one row per added file: `Archivo: <path> | Formato: <RAR4/RAR5/Unknown> | Estado: <...> | Destino:
-  <path under Corregido>`. The row updates itself as conversion progresses.
+- Two progress bars: **Current file** (*Archivo actual*, the percentage `rar` reports while extracting/repacking
+  that file) and **Batch progress** (*Progreso del lote*, position within the set being converted).
+- A list with one row per added file: `File: <path> | Format: <RAR4/RAR5/Unknown> | Status: <...> | Destination:
+  <path under Corregido>` (`Archivo | Formato | Estado | Destino` in Spanish). The row updates itself as
+  conversion progresses.
+
+## Header menu
+
+A menu button on the right of the title bar ("Main menu") with two entries, each with its system icon:
+
+- **Preferences**: the interface language (System, Español or English). It is saved and applied by restarting the
+  application; while a conversion is running the "Apply and restart" button is disabled.
+- **About CBR RAR5 Converter**: the standard GNOME window with the logo, version, author (with the e-mail as a
+  link), the repository link, the GPL-3.0-or-later license and, with the interface in English, the translator
+  credits.
 
 ## File states in the list
 
-- **Detectado / Preparado** (Detected / Ready): it's RAR4, queued, ready to convert.
-- **Omitido** (Skipped): not RAR4 (already RAR5, or unrecognized header), or it was already under a `Corregido`
+- **Detected / Ready** (*Detectado / Preparado*): it's RAR4, queued, ready to convert.
+- **Skipped** (*Omitido*): not RAR4 (already RAR5, or unrecognized header), or it was already under a `Corregido`
   folder.
-- **Convirtiendo** (Converting): in progress right now.
-- **Completado** (Completed): the RAR5 file now exists under `Corregido/` and passed header validation.
+- **Converting** (*Convirtiendo*): in progress right now.
+- **Completed** (*Completado*): the RAR5 file now exists under `Corregido/` and passed header validation.
 - **Error**: something failed (see [Troubleshooting](en-01-7-troubleshooting)); the row keeps the failure
   message.
 

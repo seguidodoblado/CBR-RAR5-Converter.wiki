@@ -16,6 +16,17 @@ Una sola ventana (1100×600 por defecto, redimensionable) con:
 - Una lista con una fila por archivo añadido: `Archivo: <ruta> | Formato: <RAR4/RAR5/Desconocido> | Estado: <...>
   | Destino: <ruta en Corregido>`. La fila se actualiza sola conforme avanza la conversión.
 
+## Menú de la cabecera
+
+Un botón de menú a la derecha de la barra de título («Menú principal») con dos entradas, cada una con su icono del
+sistema:
+
+- **Preferencias**: el idioma de la interfaz (Sistema, Español o English). Se guarda y se aplica reiniciando la
+  aplicación; mientras hay una conversión en marcha el botón «Aplicar y reiniciar» está desactivado.
+- **Acerca de CBR RAR5 Converter**: ventana estándar de GNOME con el logotipo, la versión, el autor (con el correo
+  como enlace), el enlace al repositorio, la licencia GPL-3.0 o posterior y, con la interfaz en inglés, los
+  créditos de traducción.
+
 ## Estados de un archivo en la lista
 
 - **Detectado / Preparado**: es RAR4, está en la cola, listo para convertir.

@@ -49,6 +49,18 @@ The progress `rar` reports on its output (lines with a percentage) is translated
 5. If any step fails, the item moves to "Error" state with the reason, and neither the original nor any prior
    destination is affected.
 
+## Interface language
+
+The interface is available in Spanish and English through `gettext`: Spanish is the source language and English
+is read from the `po/en.po` catalog (compiled to `.mo` when building the package and in CI, and not versioned).
+The language is chosen in **Preferences** (System, Español or English); with "System" it comes from the desktop
+or the `$LANGUAGE` variable, and any other language falls back to Spanish. The choice is saved in
+`~/.config/cbr-rar5-converter/settings.json` and applied by restarting the application.
+
+The states and formats in `models.py` (`Preparado`, `Omitido`, `RAR4`…) are stable keys the code relies on; what
+the user sees is their `.label` property, which is translated. Paths, file names and the output of the `rar`
+program are not translated.
+
 ## File format
 
 Only files with the `.cbr` extension are processed (comic book RAR, case-insensitive). `.cbz`, `.cb7`, and any

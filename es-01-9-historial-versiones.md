@@ -3,7 +3,14 @@
 Este es un resumen de los hitos principales. El detalle completo, versión a versión, está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/CBR-RAR5-Converter/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.4 (2026-10-01)
+## Versión actual: 0.2.0 (2026-10-05)
+
+Interfaz en español e inglés, con un menú de cabecera (Preferencias, con selector de idioma, y «Acerca de»
+estándar). Empaquetado conforme a Debian (se instala en `/usr/share/cbr-rar5-converter`, con `copyright`,
+manuales y `md5sums`, y pasa lintian sin errores), integración continua (ruff, pytest y lintian) y un despliegue
+que solo deja la release en borrador si el CI pasa. El código pasa a `src/` con la interfaz en `ui/`, hay 28
+pruebas, política de privacidad y documentos de comunidad en español e inglés, y la licencia es GPL-3.0 o
+posterior.
 
 ## Hitos principales
 
@@ -17,5 +24,7 @@ Este es un resumen de los hitos principales. El detalle completo, versión a ver
   `__version__` sincronizado con `pyproject.toml`.
 - **0.1.4** — README en inglés, archivos de comunidad (código de conducta, contribución, seguridad, soporte y
   plantilla de Pull Request), logotipo y captura en el README.
+- **0.2.0** — Interfaz en español e inglés con selector de idioma, menú de cabecera con «Acerca de», empaquetado
+  conforme a Debian, CI y CD, `src/` con `ui/`, más pruebas, política de privacidad y licencia GPL-3.0 o posterior.
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).

@@ -2,9 +2,10 @@
 
 ## User data
 
-CBR RAR5 Converter doesn't store configuration, indexes, or logs anywhere on the system: it creates nothing
-under `~/.config`, `~/.local/share`, or `~/.cache`. The only trace it leaves is the converted files themselves,
-inside a `Corregido` folder next to each original.
+CBR RAR5 Converter doesn't store indexes, history or logs. The only thing it saves is the interface language, and
+only if you change it in Preferences: `~/.config/cbr-rar5-converter/settings.json`. It creates nothing under
+`~/.local/share` or `~/.cache`. The other trace it leaves is the converted files themselves, inside a `Corregido`
+folder next to each original.
 
 ## The `Corregido` folder
 
@@ -15,15 +16,37 @@ converted to RAR5.
 ## Source code (repository)
 
 ```
-cbr_rar5_converter/
-├── __main__.py      # Entry point, launches the GUI
-├── gui.py            # GTK4 interface: window, list, progress
+src/cbr_rar5_converter/
+├── __init__.py      # __version__
+├── __main__.py       # Entry point: sets the language and launches the GUI
 ├── detector.py        # Header-based format detection (RAR4/RAR5)
 ├── discovery.py        # .cbr file discovery, "Corregido" exclusion
 ├── planning.py          # Computes each file's destination and initial state
 ├── conversion.py         # RarConverter (calls `rar`) and ConversionService (safe writing)
-├── models.py              # RarFormat, ConversionStatus, ConversionItem
-└── queue.py                # ConversionQueue: runs the service over a list of items
+├── models.py              # RarFormat, ConversionStatus, ConversionItem (with translated .label)
+├── queue.py                # ConversionQueue: runs the service over a list of items
+├── settings.py              # Reads/writes ~/.config/cbr-rar5-converter/settings.json (language)
+├── i18n/
+│   └── __init__.py           # install() + _() + ngettext() (gettext, domain "cbr-rar5-converter")
+└── ui/
+    ├── __init__.py            # interface package
+    ├── gui.py                  # GTK4 interface: window, list, progress, header menu and About window
+    └── preferences.py           # Preferences window: language, applied by restarting the app
+```
+
+## Tests, quality and packaging
+
+```
+tests/                 # pytest: detection, discovery, planning, conversion, settings and i18n
+pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100)
+.github/workflows/
+├── ci.yml             # ruff, pytest (under xvfb) and .deb + lintian; also reusable (workflow_call)
+└── cd.yml             # when a vX.Y.Z tag is pushed: runs CI and, if it passes, publishes the CI's .deb as a draft
+build-deb.sh           # builds the .deb (checks version consistency, compiles i18n)
+debian/                # control, rules, changelog, copyright, postinst, .desktop, launcher and manual pages
+i18n-extract.sh        # regenerates po/cbr-rar5-converter.pot and updates po/*.po
+i18n-compile.sh        # compiles po/*.po to src/cbr_rar5_converter/i18n/<language>/LC_MESSAGES/*.mo
+po/                    # cbr-rar5-converter.pot, en.po and README.md
 ```
 
 `queue.py` and the states in `models.py` are extension points for future features (for example, drag & drop,

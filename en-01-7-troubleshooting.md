@@ -1,17 +1,17 @@
 # Troubleshooting
 
-## "No se encontró el comando 'rar'" (command not found)
+## "The 'rar' command was not found." (*No se encontró el comando 'rar'* in Spanish)
 
 The `rar` program (proprietary software from RARLAB) is missing; it's needed to extract and repack the file. The
 DEB package declares it as `Recommends`, so APT installs it if it's available in your repositories, but doesn't
 fail if it's missing. Install it manually following RARLAB's instructions for your distribution and try again.
 
-## "El destino ya existe" (destination already exists)
+## "The destination already exists." (*El destino ya existe*)
 
 The app never overwrites a file that's already in `Corregido/`. If you need to regenerate it, manually delete or
 move the existing file in `Corregido/` before converting again.
 
-## "El resultado no tiene cabecera RAR5 válida" (result doesn't have a valid RAR5 header)
+## "The result does not have a valid RAR5 header." (*El resultado no tiene cabecera RAR5 válida*)
 
 The temporary file `rar` generated didn't pass header validation. This usually points to an issue with the
 source file itself (corrupted, or a format `rar` can't repack). Check that the original `.cbr` can be opened and
@@ -19,11 +19,11 @@ extracted manually with `rar` or `unrar`.
 
 ## No files show up when adding a folder
 
-- If the `.cbr` files are in subfolders, check **Buscar subcarpetas** before adding the folder.
+- If the `.cbr` files are in subfolders, check **Search subfolders** (*Buscar subcarpetas*) before adding the folder.
 - Files already inside a `Corregido` folder (at any level) are always excluded from the search, by design:
   they're the output of previous conversions.
 
-## "GTK 4/PyGObject no está instalado" (not installed)
+## "GTK 4/PyGObject is not installed." (*GTK 4/PyGObject no está instalado*)
 
 System libraries are missing. Install them with:
 
