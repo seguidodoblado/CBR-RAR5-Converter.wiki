@@ -21,11 +21,19 @@ A single window (1100×600 by default, resizable) with:
 
 A menu button on the right of the title bar ("Main menu") with two entries, each with its system icon:
 
-- **Preferences**: the interface language (System, Español or English). It is saved and applied by restarting the
-  application; while a conversion is running the "Apply and restart" button is disabled.
+- **Preferences**: the interface language (System, Español or English) and the theme (System, Light or Dark). They
+  are saved and applied by restarting the application; while a conversion is running the "Apply and restart"
+  button is disabled.
 - **About CBR RAR5 Converter**: the standard GNOME window with the logo, version, author (with the e-mail as a
   link), the repository link, the GPL-3.0-or-later license and, with the interface in English, the translator
   credits.
+
+## Theme and icons
+
+"Light" and "Dark" switch to the sibling GTK theme of the one the system has, keeping the accent (`Mint-Y-Aqua` ↔
+`Mint-Y-Dark-Aqua`); "System" leaves the desktop's own. The buttons (Add files, Add folder, Prepare / start) and
+the header menu use icons from the user's icon theme: symbolic ones (monochrome, which GTK recolors) with the dark
+theme and colored ones with the light theme, with a fallback if the theme lacks the icon.
 
 ## File states in the list
 

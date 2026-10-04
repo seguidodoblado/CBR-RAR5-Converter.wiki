@@ -62,6 +62,14 @@ Los estados y formatos de `models.py` (`Preparado`, `Omitido`, `RAR4`…) son cl
 lo que ve el usuario es su propiedad `.label`, que sí se traduce. No se traducen las rutas, los nombres de
 archivo ni la salida del programa `rar`.
 
+## Tema
+
+El tema se elige en **Preferencias** (Sistema, Claro u Oscuro) y se guarda como `dark_mode` en `settings.json`
+(`true`, `false` o ausente para seguir el sistema). Se aplica al arrancar, antes de crear la ventana: en
+Cinnamon/Mint cambiar el tema con la ventana ya presentada no la repinta, por eso cambiarlo reinicia la
+aplicación. El tema hermano se deriva del que tenga el sistema (`ui/theming.py`: convención `Mint-Y[-Dark]-<Acento>`
+y, para el resto, `<tema>[-<acento>]-dark`).
+
 ## Formato de archivo
 
 Solo se procesan archivos con extensión `.cbr` (comic book RAR, sin distinguir mayúsculas/minúsculas). No se

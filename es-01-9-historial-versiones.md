@@ -3,7 +3,12 @@
 Este es un resumen de los hitos principales. El detalle completo, versión a versión, está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/CBR-RAR5-Converter/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.2.0 (2026-10-05)
+## Versión actual: 0.2.1 (2026-10-05)
+
+Selector de tema (Sistema, Claro u Oscuro) en Preferencias, e iconos del sistema en los botones y el menú de la
+cabecera (simbólicos en el tema oscuro, de color en el claro). `CODE_OF_CONDUCT.md` en español e inglés.
+
+## 0.2.0 (2026-10-05)
 
 Interfaz en español e inglés, con un menú de cabecera (Preferencias, con selector de idioma, y «Acerca de»
 estándar). Empaquetado conforme a Debian (se instala en `/usr/share/cbr-rar5-converter`, con `copyright`,
@@ -26,5 +31,6 @@ posterior.
   plantilla de Pull Request), logotipo y captura en el README.
 - **0.2.0** — Interfaz en español e inglés con selector de idioma, menú de cabecera con «Acerca de», empaquetado
   conforme a Debian, CI y CD, `src/` con `ui/`, más pruebas, política de privacidad y licencia GPL-3.0 o posterior.
+- **0.2.1** — Selector de tema (Sistema, Claro u Oscuro) e iconos del sistema en los botones y el menú.
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).

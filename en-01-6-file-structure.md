@@ -2,8 +2,8 @@
 
 ## User data
 
-CBR RAR5 Converter doesn't store indexes, history or logs. The only thing it saves is the interface language, and
-only if you change it in Preferences: `~/.config/cbr-rar5-converter/settings.json`. It creates nothing under
+CBR RAR5 Converter doesn't store indexes, history or logs. The only things it saves are the interface language and theme, and
+only if you change them in Preferences: `~/.config/cbr-rar5-converter/settings.json`. It creates nothing under
 `~/.local/share` or `~/.cache`. The other trace it leaves is the converted files themselves, inside a `Corregido`
 folder next to each original.
 
@@ -25,19 +25,20 @@ src/cbr_rar5_converter/
 ├── conversion.py         # RarConverter (calls `rar`) and ConversionService (safe writing)
 ├── models.py              # RarFormat, ConversionStatus, ConversionItem (with translated .label)
 ├── queue.py                # ConversionQueue: runs the service over a list of items
-├── settings.py              # Reads/writes ~/.config/cbr-rar5-converter/settings.json (language)
+├── settings.py              # Reads/writes ~/.config/cbr-rar5-converter/settings.json (language and theme)
 ├── i18n/
 │   └── __init__.py           # install() + _() + ngettext() (gettext, domain "cbr-rar5-converter")
 └── ui/
     ├── __init__.py            # interface package
     ├── gui.py                  # GTK4 interface: window, list, progress, header menu and About window
-    └── preferences.py           # Preferences window: language, applied by restarting the app
+    ├── preferences.py           # Preferences window: language and theme, applied by restarting the app
+    └── theming.py                # Light/dark sibling GTK theme and icon (symbolic/colored) depending on the mode
 ```
 
 ## Tests, quality and packaging
 
 ```
-tests/                 # pytest: detection, discovery, planning, conversion, settings and i18n
+tests/                 # pytest: detection, discovery, planning, conversion, settings, theme and i18n
 pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100)
 .github/workflows/
 ├── ci.yml             # ruff, pytest (under xvfb) and .deb + lintian; also reusable (workflow_call)

@@ -2,8 +2,8 @@
 
 ## Datos de usuario
 
-CBR RAR5 Converter no guarda índices, historial ni registros. Lo único que guarda es el idioma de la interfaz, y
-solo si lo cambias en Preferencias: `~/.config/cbr-rar5-converter/settings.json`. No crea nada bajo
+CBR RAR5 Converter no guarda índices, historial ni registros. Lo único que guarda son el idioma y el tema de la interfaz, y
+solo si los cambias en Preferencias: `~/.config/cbr-rar5-converter/settings.json`. No crea nada bajo
 `~/.local/share` ni `~/.cache`. El otro rastro que deja son los propios archivos convertidos, en la carpeta
 `Corregido` junto a cada original.
 
@@ -25,19 +25,20 @@ src/cbr_rar5_converter/
 ├── conversion.py         # RarConverter (llama a `rar`) y ConversionService (escritura segura)
 ├── models.py              # RarFormat, ConversionStatus, ConversionItem (con .label traducido)
 ├── queue.py                # ConversionQueue: ejecuta el servicio sobre una lista de items
-├── settings.py              # Lee/escribe ~/.config/cbr-rar5-converter/settings.json (idioma)
+├── settings.py              # Lee/escribe ~/.config/cbr-rar5-converter/settings.json (idioma y tema)
 ├── i18n/
 │   └── __init__.py           # install() + _() + ngettext() (gettext, dominio "cbr-rar5-converter")
 └── ui/
     ├── __init__.py            # paquete de la interfaz
     ├── gui.py                  # Interfaz GTK4: ventana, lista, progreso, menú de la cabecera y «Acerca de»
-    └── preferences.py           # Ventana de Preferencias: idioma, aplica reiniciando la app
+    ├── preferences.py           # Ventana de Preferencias: idioma y tema, aplica reiniciando la app
+    └── theming.py                # Tema GTK hermano claro/oscuro e icono (simbólico/de color) según el modo
 ```
 
 ## Pruebas, calidad y empaquetado
 
 ```
-tests/                 # pytest: detección, búsqueda, planificación, conversión, ajustes e i18n
+tests/                 # pytest: detección, búsqueda, planificación, conversión, ajustes, tema e i18n
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100)
 .github/workflows/
 ├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)

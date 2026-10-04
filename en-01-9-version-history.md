@@ -3,7 +3,12 @@
 This is a summary of the main milestones. The full, version-by-version detail is in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/CBR-RAR5-Converter/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.2.0 (2026-10-05)
+## Current version: 0.2.1 (2026-10-05)
+
+Theme selector (System, Light or Dark) in Preferences, and system icons on the buttons and the header menu
+(symbolic with the dark theme, colored with the light one). `CODE_OF_CONDUCT.md` in Spanish and English.
+
+## 0.2.0 (2026-10-05)
 
 Interface in Spanish and English, with a header menu (Preferences, with a language selector, and a standard
 About window). Debian-compliant packaging (installs in `/usr/share/cbr-rar5-converter`, with `copyright`, manual
@@ -26,5 +31,6 @@ GPL-3.0 or later.
   template), logo and screenshot in the README.
 - **0.2.0** — Interface in Spanish and English with a language selector, header menu with an About window,
   Debian-compliant packaging, CI and CD, `src/` with `ui/`, more tests, a privacy policy and GPL-3.0-or-later.
+- **0.2.1** — Theme selector (System, Light or Dark) and system icons on the buttons and the menu.
 
 See also: [Troubleshooting](en-01-7-troubleshooting).

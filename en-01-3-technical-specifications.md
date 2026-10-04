@@ -61,6 +61,14 @@ The states and formats in `models.py` (`Preparado`, `Omitido`, `RAR4`…) are st
 the user sees is their `.label` property, which is translated. Paths, file names and the output of the `rar`
 program are not translated.
 
+## Theme
+
+The theme is chosen in **Preferences** (System, Light or Dark) and saved as `dark_mode` in `settings.json`
+(`true`, `false` or absent to follow the system). It is applied at startup, before the window is created: in
+Cinnamon/Mint changing the theme once the window is shown does not repaint it, which is why changing it restarts
+the application. The sibling theme is derived from the system's (`ui/theming.py`: the `Mint-Y[-Dark]-<Accent>`
+convention and, for the rest, `<theme>[-<accent>]-dark`).
+
 ## File format
 
 Only files with the `.cbr` extension are processed (comic book RAR, case-insensitive). `.cbz`, `.cb7`, and any
