@@ -57,7 +57,7 @@ El proyecto es personal, pero el código es público. Los informes de fallos y l
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`LICENSE` en el repositorio).
+Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`COPYING` en el repositorio).
 
 ---
 
