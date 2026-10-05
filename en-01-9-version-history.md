@@ -3,7 +3,12 @@
 This is a summary of the main milestones. The full, version-by-version detail is in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/CBR-RAR5-Converter/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.2.1 (2026-10-05)
+## Current version: 0.2.2 (2026-10-05)
+
+Real application ID (`io.github.seguidodoblado.CbrRar5Converter`, instead of the example one) and every README badge
+linked to its destination. No saved data changes.
+
+## 0.2.1 (2026-10-05)
 
 Theme selector (System, Light or Dark) in Preferences, and system icons on the buttons and the header menu
 (symbolic with the dark theme, colored with the light one). `CODE_OF_CONDUCT.md` in Spanish and English.
@@ -32,5 +37,6 @@ GPL-3.0 or later.
 - **0.2.0** — Interface in Spanish and English with a language selector, header menu with an About window,
   Debian-compliant packaging, CI and CD, `src/` with `ui/`, more tests, a privacy policy and GPL-3.0-or-later.
 - **0.2.1** — Theme selector (System, Light or Dark) and system icons on the buttons and the menu.
+- **0.2.2** — Real application ID (`io.github.seguidodoblado.CbrRar5Converter`).
 
 See also: [Troubleshooting](en-01-7-troubleshooting).
