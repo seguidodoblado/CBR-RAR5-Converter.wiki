@@ -26,6 +26,8 @@ src/cbr_rar5_converter/
 ├── models.py              # RarFormat, ConversionStatus, ConversionItem (with translated .label)
 ├── queue.py                # ConversionQueue: runs the service over a list of items
 ├── settings.py              # Reads/writes ~/.config/cbr-rar5-converter/settings.json (language and theme)
+├── assets/
+│   └── cbr-rar5-converter.svg  # Application logo (icon and About window)
 ├── i18n/
 │   └── __init__.py           # install() + _() + ngettext() (gettext, domain "cbr-rar5-converter")
 └── ui/
