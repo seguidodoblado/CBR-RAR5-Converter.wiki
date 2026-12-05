@@ -41,9 +41,11 @@ src/cbr_rar5_converter/
 
 ```
 tests/                 # pytest: detección, búsqueda, planificación, conversión, ajustes, tema e i18n
+├── test_gui.py        # lanza gui/ en un proceso aislado (sin red, X y D-Bus propios)
+└── gui/               # pruebas sobre la ventana real: conftest.py, fakes.py (rar falso) y test_flows.py
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100)
 .github/workflows/
-├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)
+├── ci.yml             # ruff, pytest, pruebas de la interfaz y .deb + lintian; también reutilizable (workflow_call)
 └── cd.yml             # al subir una etiqueta vX.Y.Z: ejecuta el CI y, si pasa, publica en borrador el .deb del CI
 build-deb.sh           # construye el .deb (comprueba que las versiones coincidan, compila i18n)
 debian/                # control, rules, changelog, copyright, postinst, .desktop, launcher y manuales

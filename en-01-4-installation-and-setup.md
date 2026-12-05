@@ -53,7 +53,16 @@ ruff check .
 ./build-deb.sh && lintian --fail-on error ../cbr-rar5-converter_<version>_all.deb
 ```
 
-GitHub CI runs those same checks and builds the `.deb`. When a `vX.Y.Z` tag is pushed, the CD workflow runs CI on
+`pytest` includes the interface tests (`tests/test_gui.py`), which run the real window in a separate, isolated
+process: no network, its own X server and D-Bus bus, temporary folders and a fake `rar`, without opening anything on
+your desktop or touching your data. They need these tools and are skipped if any is missing:
+
+```bash
+sudo apt install xvfb xauth dbus-daemon adwaita-icon-theme
+```
+
+GitHub CI runs those same checks (the interface ones in their own job, where anything missing is a failure) and builds
+the `.deb`. When a `vX.Y.Z` tag is pushed, the CD workflow runs CI on
 that commit and, only if it passes, checks that the tag matches `debian/changelog` and leaves the release as a
 draft with that same `.deb` (it doesn't build it again), the notes and its SHA-256, for you to review and publish
 from GitHub. If anything fails, no draft is created.

@@ -52,7 +52,16 @@ ruff check .
 ./build-deb.sh && lintian --fail-on error ../cbr-rar5-converter_<versión>_all.deb
 ```
 
-El CI de GitHub ejecuta esas mismas comprobaciones y construye el `.deb`. Al subir una etiqueta `vX.Y.Z`, el
+`pytest` incluye las pruebas de la interfaz (`tests/test_gui.py`), que lanzan la ventana real en un proceso aparte y
+aislado: sin red, con servidor X y bus D-Bus propios, carpetas temporales y un `rar` falso, sin abrir nada en tu
+escritorio ni tocar tus datos. Necesitan estas herramientas y, si falta alguna, se omiten:
+
+```bash
+sudo apt install xvfb xauth dbus-daemon adwaita-icon-theme
+```
+
+El CI de GitHub ejecuta esas mismas comprobaciones (las de la interfaz en un job propio, donde que falte algo es un
+fallo) y construye el `.deb`. Al subir una etiqueta `vX.Y.Z`, el
 workflow CD ejecuta el CI sobre ese commit y, solo si pasa, comprueba que la etiqueta coincide con
 `debian/changelog` y deja la release en borrador con ese mismo `.deb` (no lo vuelve a construir), las notas y su
 SHA-256, para que la revises y la publiques desde GitHub.
